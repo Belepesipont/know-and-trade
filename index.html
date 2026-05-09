@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a1a">
+  <title>Know & Trade — Belépési Pont</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #7ae020;
+      --green-dark: #5bc015;
+      --green-dim: #4a8a20;
+      --panel-bg: #1e3a0a;
+      --panel-bg2: #2a4a10;
+      --panel-border: #3a6a15;
+      --btn-bg: #1a3a05;
+      --btn-bg2: #162e04;
+      --card-bg: #1e1e1e;
+      --card-bg2: #141414;
+      --border: #3a3a3a;
+      --text: #e8f8d0;
+      --text-dim: #888;
+      --text-muted: #1a3a00;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background-color: #141414;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(100,200,30,0.07) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23333' fill-opacity='0.12'%3E%3Cpath d='M20 20.5V18H0v5h5v5H0v5h5v4h5v-4h5v4h5v-4h5v-5h5v-5h-5v-2.5zM15 20v5H5v-5h10zm5 0h5v5h-5v-5zM0 0h5v5H0V0zm10 0h5v5h-5V0z'/%3E%3C/g%3E%3C/svg%3E");
+      font-family: 'Nunito', sans-serif;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 16px 12px 32px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 920px;
+      background: linear-gradient(160deg, var(--card-bg), var(--card-bg2));
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: clamp(18px, 4vw, 32px) clamp(14px, 3vw, 28px) clamp(18px, 3vw, 28px);
+      box-shadow: 0 0 80px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% -10%, rgba(100,200,30,0.06) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 50px;
+      padding: clamp(8px,2vw,12px) clamp(14px,3vw,22px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 4px 20px rgba(100,200,30,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-badge .name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(20px, 4vw, 30px);
+      color: #1a1a1a;
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .brand-badge .tagline {
+      font-size: clamp(9px, 1.5vw, 11px);
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ai-badge {
+      background: linear-gradient(135deg, #222, #1a1a1a);
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      padding: clamp(7px,1.5vw,10px) clamp(12px,2.5vw,18px);
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .ai-badge:hover, .ai-badge:focus {
+      border-color: var(--green);
+      background: linear-gradient(135deg, #1e2e0e, #181a10);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(100,200,30,0.2);
+    }
+
+    .ai-badge .ai-title {
+      font-size: clamp(10px,1.8vw,13px);
+      font-weight: 800;
+      color: #f0f0f0;
+      white-space: nowrap;
+    }
+
+    .ai-badge .ai-sub {
+      font-size: clamp(9px,1.4vw,11px);
+      font-weight: 600;
+      color: var(--green);
+      margin-top: 1px;
+    }
+
+    .bitunix-badge {
+      background: linear-gradient(135deg, #111, #1a1a1a);
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      padding: clamp(7px,1.5vw,10px) clamp(12px,2.5vw,18px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .bitunix-badge:hover, .bitunix-badge:focus {
+      border-color: var(--green);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(100,200,30,0.2);
+    }
+
+    .bitunix-badge .ex-label {
+      font-size: clamp(8px,1.2vw,9px);
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .bitunix-badge .ex-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(18px,3.5vw,26px);
+      color: var(--green);
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    /* ── PROMO BANNER ── */
+    .promo-banner {
+      text-align: center;
+      font-size: clamp(11px, 2vw, 14px);
+      font-weight: 700;
+      color: #bbb;
+      margin: 12px 0 16px;
+      padding: 10px;
+      border-top: 1px solid #252525;
+      border-bottom: 1px solid #252525;
+      line-height: 1.5;
+    }
+
+    .promo-banner .hl { color: var(--green); font-weight: 900; }
+
+    /* ── GRID PANEL ── */
+    .grid-panel {
+      background: linear-gradient(145deg, var(--panel-bg2), var(--panel-bg));
+      border: 1.5px solid var(--panel-border);
+      border-radius: 18px;
+      padding: clamp(14px,3vw,22px) clamp(12px,2.5vw,20px);
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.04), 0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    .section-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(122,224,32,0.5);
+      margin-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .btn-row:last-child { margin-bottom: 0; }
+
+    /* Mobile: 2 per row; Tablet: 3-4; Desktop: auto */
+    .btn {
+      background: linear-gradient(145deg, var(--btn-bg), var(--btn-bg2));
+      border: 1.5px solid var(--green-dim);
+      border-radius: 50px;
+      padding: clamp(8px,2vw,10px) clamp(12px,2.5vw,18px);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.34, 1.4, 0.64, 1);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(122,224,32,0.08);
+      /* Mobile: 2 columns */
+      flex: 1 1 calc(50% - 8px);
+      max-width: calc(50% - 4px);
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .btn:hover, .btn:focus {
+      background: linear-gradient(145deg, #2a5a0a, #1e4208);
+      border-color: var(--green);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 22px rgba(100,200,30,0.28), inset 0 1px 0 rgba(122,224,32,0.15);
+      outline: none;
+    }
+
+    .btn:active { transform: translateY(-1px) scale(1.01); }
+
+    .btn .btn-title {
+      font-size: clamp(11px,1.8vw,13px);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      font-style: italic;
+    }
+
+    .btn .btn-sub {
+      font-size: clamp(9px,1.4vw,10.5px);
+      font-weight: 600;
+      color: var(--green);
+      margin-top: 2px;
+      min-height: 14px;
+    }
+
+    /* Tablet: 3 per row */
+    @media (min-width: 480px) {
+      .btn {
+        flex: 1 1 calc(33.333% - 8px);
+        max-width: calc(33.333% - 6px);
+      }
+    }
+
+    /* Desktop: auto-fit */
+    @media (min-width: 700px) {
+      .btn {
+        flex: 1 1 auto;
+        max-width: 180px;
+        min-width: 130px;
+      }
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .register-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .register-label-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .register-label {
+      font-size: clamp(10px,1.5vw,11px);
+      font-weight: 700;
+      color: var(--text-dim);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .register-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-decoration: none;
+      background: linear-gradient(135deg, #111, #1a1a1a);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      transition: all 0.22s ease;
+    }
+
+    .register-btn:hover, .register-btn:focus {
+      border-color: var(--green);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(100,200,30,0.22);
+    }
+
+    .register-btn .reg-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(18px,3vw,22px);
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .register-btn .reg-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .register-link {
+      font-size: clamp(10px,1.6vw,12px);
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--btn-bg), var(--btn-bg2));
+      border: 1.5px solid var(--green-dim);
+      border-radius: 10px;
+      padding: 9px 12px;
+      transition: all 0.22s ease;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    .register-link:hover, .register-link:focus {
+      border-color: var(--green);
+      background: linear-gradient(135deg, #2a5a0a, #1e4208);
+      transform: translateY(-2px);
+    }
+
+    .reward-badge {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 14px;
+      padding: clamp(10px,2vw,14px) clamp(14px,2.5vw,18px);
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(100,200,30,0.4);
+      text-decoration: none;
+      transition: all 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .reward-badge:hover, .reward-badge:focus {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 28px rgba(100,200,30,0.5);
+    }
+
+    .reward-badge .reward-icon { font-size: clamp(20px,3.5vw,26px); display: block; }
+
+    .reward-badge .reward-text {
+      font-size: clamp(9px,1.4vw,11px);
+      font-weight: 900;
+      color: #1a1a1a;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+      margin-top: 4px;
+    }
+
+    /* Mobile footer stacking */
+    @media (max-width: 500px) {
+      .footer { flex-direction: column; align-items: stretch; }
+      .register-block { flex-direction: column; align-items: stretch; }
+      .register-link { text-align: center; }
+      .reward-badge { align-self: center; }
+      .header { justify-content: center; }
+      .header-right { justify-content: center; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand-badge">
+      <span class="name">Know &amp; Trade</span>
+      <span class="tagline">Nem szerencse kérdése. Elemezzük.</span>
+    </div>
+
+    <div class="header-right">
+      <a class="ai-badge" href="https://coinank.com/ai" target="_blank" rel="noopener">
+        <div class="ai-title">AI Intelligent Analysis</div>
+        <div class="ai-sub">AI elemzés</div>
+      </a>
+      <a class="bitunix-badge" href="https://www.bitunix.com/register?vipCode=9jiX" target="_blank" rel="noopener">
+        <span class="ex-label">Crypto Exchange</span>
+        <span class="ex-name">Bitunix</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner">
+    A <span class="hl">Know &amp; Trade</span> 100%-ban ingyenes a
+    <span class="hl">Bitunix</span> partnerségünknek köszönhetően.
+  </div>
+
+  <!-- BUTTON GRID -->
+  <div class="grid-panel">
+
+    <div class="section-label">Piaci adatok</div>
+    <div class="btn-row">
+      <a class="btn" href="https://cryptobubbles.net/" target="_blank" rel="noopener">
+        <span class="btn-title">Crypto Bubbles</span>
+        <span class="btn-sub">Árfolyam</span>
+      </a>
+      <a class="btn" href="https://feargreedmeter.com/" target="_blank" rel="noopener">
+        <span class="btn-title">Market Sentiment</span>
+        <span class="btn-sub">Fear &amp; Greed</span>
+      </a>
+      <a class="btn" href="https://coinank.com/liquidation" target="_blank" rel="noopener">
+        <span class="btn-title">Total Liquidations</span>
+        <span class="btn-sub">&nbsp;</span>
+      </a>
+      <a class="btn" href="https://coinank.com/longshort/realtime" target="_blank" rel="noopener">
+        <span class="btn-title">Long vs Short</span>
+        <span class="btn-sub">&nbsp;</span>
+      </a>
+    </div>
+
+    <div class="section-label" style="margin-top:10px;">Eszközök &amp; Hírek</div>
+    <div class="btn-row">
+      <a class="btn" href="https://www.coinglass.com/pro/futures/LiquidationHeatMap" target="_blank" rel="noopener">
+        <span class="btn-title">Liquidation Heatmap</span>
+        <span class="btn-sub">Likvidáció hőtérkép</span>
+      </a>
+      <a class="btn" href="https://www.investing.com/economic-calendar" target="_blank" rel="noopener">
+        <span class="btn-title">Investing.com</span>
+        <span class="btn-sub">Gazdasági naptár</span>
+      </a>
+      <a class="btn" href="https://www.financialjuice.com/home" target="_blank" rel="noopener">
+        <span class="btn-title">Financialjuice.com</span>
+        <span class="btn-sub">Globális hírek</span>
+      </a>
+      <a class="btn" href="https://coinank.com/news/flash-news" target="_blank" rel="noopener">
+        <span class="btn-title">Coinank.com</span>
+        <span class="btn-sub">Kripto flash-news</span>
+      </a>
+      <a class="btn" href="https://tokenomist.ai/" target="_blank" rel="noopener">
+        <span class="btn-title">Token Unlocks</span>
+        <span class="btn-sub">Token feloldások</span>
+      </a>
+    </div>
+
+    <div class="section-label" style="margin-top:10px;">Közösség &amp; Belépési Pont</div>
+    <div class="btn-row">
+      <a class="btn" href="https://www.coinglass.com/etf" target="_blank" rel="noopener">
+        <span class="btn-title">Spot ETF</span>
+        <span class="btn-sub">&nbsp;</span>
+      </a>
+      <a class="btn" href="https://t.me/belepesipont" target="_blank" rel="noopener">
+        <span class="btn-title">Belépési Pont</span>
+        <span class="btn-sub">Telegram</span>
+      </a>
+      <a class="btn" href="https://payhip.com/belepesipont" target="_blank" rel="noopener">
+        <span class="btn-title">Belépési Pont</span>
+        <span class="btn-sub">Payhip</span>
+      </a>
+      <a class="btn" href="https://app.stonkjournal.com/login/" target="_blank" rel="noopener">
+        <span class="btn-title">Stonk journal</span>
+        <span class="btn-sub">Trading napló</span>
+      </a>
+      <a class="btn" href="https://marketcapof.com/hu/" target="_blank" rel="noopener">
+        <span class="btn-title">Market Cap Of</span>
+        <span class="btn-sub">Kripto összehasonlítás</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="register-block">
+      <div class="register-label-wrap">
+        <span class="register-label">hozd létre ingyenes Bitunix fiókodat.</span>
+      </div>
+      <a class="register-btn" href="https://www.bitunix.com/register?vipCode=9jiX" target="_blank" rel="noopener">
+        <span class="reg-logo">Bitunix</span>
+        <span class="reg-sub">fiók létrehozása</span>
+      </a>
+      <a class="register-link" href="https://www.bitunix.com/register?vipCode=9jiX" target="_blank" rel="noopener">
+        bitunix.com/register?vipCode=9jiX
+      </a>
+    </div>
+
+    <a class="reward-badge" href="https://www.bitunix.com/register?vipCode=9jiX" target="_blank" rel="noopener">
+      <span class="reward-icon">🎁</span>
+      <span class="reward-text">First-Time<br>Deposit Reward</span>
+    </a>
+  </div>
+
+</div>
+
+</body>
+</html>
